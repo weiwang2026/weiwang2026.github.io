@@ -166,7 +166,7 @@ members:
  
     
   - name: Wangxuan Dai
-    team_group: researchers
+    team_group: research_assistants
     avatar: "images/members/dai-wang-heng.png"
     position: Research Assistant
     join_date: January, 2026
@@ -251,7 +251,7 @@ members:
         period: Sep 2019 – Jun 2023
     email: jxren@eitech.edu.cn
   - name: Yaozong Sun
-    team_group: researchers
+    team_group: research_assistants
     avatar: "images/members/sun-yao-zong.jpg"
     position: Research Assistant
     join_date: March, 2026
@@ -310,7 +310,7 @@ members:
 
   
   - name: Haiyi Yi
-    team_group: researchers
+    team_group: research_assistants
     avatar: "images/members/yi-hai-yi.jpg"
     position: Research Assistant
     join_date: October 2026
@@ -331,17 +331,17 @@ members:
 
 
   - name: Shiqi Jia
-    team_group: researchers
+    team_group: research_assistants
     avatar: "images/members/jia-shi-qi.webp"
     position: Research Assistant
 
   - name: Wenjun Zhou
-    team_group: researchers
+    team_group: research_assistants
     avatar: "images/members/zhou-wen-jun.webp"
     position: Research Assistant
 
   - name: Jiahao Zhang
-    team_group: researchers
+    team_group: research_assistants
     avatar: "images/members/zhang-jia-hao.webp"
     position: Research Assistant
 

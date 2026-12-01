@@ -1,14 +1,16 @@
 {{- define "main" -}}
 {{/* Minimal member gallery: content stays in each language's people/_index.md. */}}
-{{ $groups := slice "researchers" "postdocs" "phd" "interns" }}
+{{ $groups := slice "researchers" "postdocs" "phd" "interns" "research_assistants" }}
 {{ $english := dict
-  "researchers" "RAP & Staff"
+  "researchers" "Researchers"
+  "research_assistants" "Research Assistants"
   "postdocs" "Postdoctoral Fellows"
   "phd" "PhD Students"
   "interns" "Interns & Undergraduates"
 }}
 {{ $chinese := dict
-  "researchers" "研究员与职工"
+  "researchers" "研究员"
+  "research_assistants" "科研助理"
   "postdocs" "博士后"
   "phd" "博士生"
   "interns" "实习生及本科生"
@@ -63,7 +65,7 @@
                      height="400">
               </div>
               <h3 class="wwl-team-gallery__name">{{ .name }}</h3>
-              {{ if eq $group "researchers" }}
+              {{ if or (eq $group "researchers") (eq $group "research_assistants") }}
                 <p class="wwl-team-gallery__role">{{ .position }}</p>
               {{ end }}
             </article>

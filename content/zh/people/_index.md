@@ -164,7 +164,7 @@ members:
     email: yuezhong@eitech.edu.cn
 
   - name: 戴望烜
-    team_group: researchers
+    team_group: research_assistants
     avatar: "images/members/dai-wang-heng.png"
     position: 科研助理
     join_date: 2026年1月
@@ -249,7 +249,7 @@ members:
         period: 2019年9月 — 2023年6月
     email: jxren@eitech.edu.cn
   - name: 孙耀宗
-    team_group: researchers
+    team_group: research_assistants
     avatar: "images/members/sun-yao-zong.jpg"
     position: 科研助理
     join_date: 2026年3月
@@ -309,7 +309,7 @@ members:
 
 
   - name: 易海怡
-    team_group: researchers
+    team_group: research_assistants
     avatar: "images/members/yi-hai-yi.jpg"
     position: 科研助理
     join_date: 2026年10月
@@ -327,7 +327,7 @@ members:
 
 
   - name: 贾诗淇
-    team_group: researchers
+    team_group: research_assistants
     avatar: "images/members/jia-shi-qi.webp"
     position: 科研助理
 
