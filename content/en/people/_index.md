@@ -340,6 +340,11 @@ members:
     avatar: "images/members/zhou-wen-jun.webp"
     position: Research Assistant
 
+  - name: Jiahao Zhang
+    team_group: researchers
+    avatar: "images/members/zhang-jia-hao.webp"
+    position: Research Assistant
+
   - name: Guyu Ding
     team_group: interns
     avatar: "images/members/ding-gu-yu.webp"
