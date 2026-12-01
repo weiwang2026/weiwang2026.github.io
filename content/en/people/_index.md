@@ -335,6 +335,11 @@ members:
     avatar: "images/members/jia-shi-qi.webp"
     position: Research Assistant
 
+  - name: Wenjun Zhou
+    team_group: researchers
+    avatar: "images/members/zhou-wen-jun.webp"
+    position: Research Assistant
+
   - name: Guyu Ding
     team_group: interns
     avatar: "images/members/ding-gu-yu.webp"
