@@ -1,0 +1,28 @@
+{{ define "main" }}
+{{ $id := .Params.profile_id }}
+{{ $members := (site.GetPage "/people").Params.members }}
+{{ $member := dict }}
+{{ range $members }}{{ if eq (path.BaseName .avatar) $id }}{{ $member = . }}{{ end }}{{ end }}
+{{ if not $member }}{{ errorf "Missing member %s" $id }}{{ end }}
+{{ $education := slice }}
+{{ range $member.education }}{{ $education = $education | append (printf "%s — %s (%s)" .degree .institution .period) }}{{ end }}
+{{ $work := slice }}
+{{ range $member.work_experience }}{{ $work = $work | append (printf "%s — %s (%s)" .position .institution .period) }}{{ end }}
+{{ $fields := dict "biography" "" "research" (default "" $member.research) "education" (delimit $education "\n") "work_experience" (delimit $work "\n") "publications" "" "email" (default "" $member.email) "academic_links" "" }}
+{{ $updates := dict }}
+{{ with site.Data.member_updates }}{{ with index . $id }}{{ $updates = . }}{{ end }}{{ end }}
+{{ $display := dict }}
+{{ range $key, $value := $fields }}{{ if isset $updates $key }}{{ $value = index $updates $key }}{{ end }}{{ $display = merge $display (dict $key $value) }}{{ end }}
+<div class="universal-wrapper" style="max-width:960px;padding:38px 24px 64px;">
+  <a href="{{ "/people/" | relURL }}">← Back to Members</a>
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:32px;margin:28px 0 36px;">
+    <img src="{{ $member.avatar | relURL }}" alt="{{ $member.name }}" width="200" height="250" style="width:200px;height:250px;object-fit:cover;border-radius:8px;">
+    <div style="flex:1;min-width:220px;"><h1 style="margin:0 0 10px;">{{ $member.name }}</h1><p>{{ $member.position }}</p><p>Wang Lab · Eastern Institute of Technology, Ningbo</p>{{ with $member.join_date }}<p>Joined {{ . }}</p>{{ end }}</div>
+  </div>
+  <div id="wwl-profile-data" data-profile="{{ $display | jsonify }}" data-name="{{ $member.name }}"></div>
+  {{ range $section := slice (dict "key" "biography" "title" "Biography") (dict "key" "research" "title" "Research Interests") (dict "key" "education" "title" "Education") (dict "key" "work_experience" "title" "Work Experience") (dict "key" "publications" "title" "Selected Publications") (dict "key" "email" "title" "Contact") (dict "key" "academic_links" "title" "Academic Links") }}
+    {{ with index $display $section.key }}<section style="border-top:1px solid rgba(128,128,128,.3);padding:22px 0 12px;"><h2 style="font-size:1.35rem;">{{ $section.title }}</h2><p style="white-space:pre-wrap;overflow-wrap:anywhere;">{{ . }}</p></section>{{ end }}
+  {{ end }}
+  <div style="border-top:1px solid rgba(128,128,128,.3);padding-top:20px;margin-top:20px;text-align:right;"><a href="{{ printf "/profile-edit/?id=%s" $id | relURL }}">Edit My Profile</a></div>
+</div>
+{{ end }}
