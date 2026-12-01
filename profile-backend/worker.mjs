@@ -5,11 +5,10 @@ const REPO="weiwang2026/weiwang2026.github.io";
 const enc=new TextEncoder();
 const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
 const equal=(a,b)=>{if(typeof a!=="string"||typeof b!=="string"||a.length!==64||b.length!==64)return false;let d=0;for(let i=0;i<64;i++)d|=a.charCodeAt(i)^b.charCodeAt(i);return d===0;};
-async function authenticate(credential,id,env){
+async function authenticate(credential,id,config){
  const match=/^([A-Za-z0-9_-]{43})\.([A-Za-z0-9_-]{6,128})$/.exec(credential);
  if(!match)return false;
  const [,entry,password]=match;
- const config=JSON.parse(env.MEMBER_KEY_HASHES||"{}");
  const entryDigest=hex(new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode(entry))));
  if(!equal(entryDigest,config.entry_hash))return false;
  const expected=config.members?.[id];
@@ -31,20 +30,29 @@ export default {async fetch(request,env){
  if(!ORIGINS.has(origin))return reply({error:"Origin not allowed"},403);
  if(request.method==="OPTIONS")return new Response(null,{status:204,headers});
  if(request.method!=="POST")return reply({error:"Method not allowed"},405);
+ let stage="configuration";
  try{
   if(!env.GITHUB_TOKEN||!env.MEMBER_KEY_HASHES)return reply({error:"Editor not configured"},503);
+  let config;
+  try { config=JSON.parse(env.MEMBER_KEY_HASHES.trim().replace(/^\uFEFF/,"")); } catch { return reply({error:"MEMBER_KEY_HASHES is not valid JSON (E101)"},503); }
+  if(!config||typeof config!=="object"||!(/^[0-9a-f]{64}$/.test(config.entry_hash||""))||!config.members||typeof config.members!=="object"||Array.isArray(config.members))return reply({error:"MEMBER_KEY_HASHES has the wrong structure (E102)"},503);
+  stage="request";
   const reader=request.body?.getReader();if(!reader)return reply({error:"Missing body"},400);
   let length=0;const parts=[];for(;;){const {done,value}=await reader.read();if(done)break;length+=value.length;if(length>160000){await reader.cancel();return reply({error:"Request too large"},413);}parts.push(value);}
   const bytes=new Uint8Array(length);let offset=0;for(const part of parts){bytes.set(part,offset);offset+=part.length;}
   let input;try{input=JSON.parse(new TextDecoder().decode(bytes));}catch{return reply({error:"Invalid JSON"},400);}
   if(!input||typeof input!=="object"||!MEMBERS.has(input.id))return reply({error:"Invalid member"},400);
   const key=(request.headers.get("Authorization")||"").replace(/^Bearer /,"");
-  if(!await authenticate(key,input.id,env))return reply({error:"Invalid name, password or shared access address"},403);
+  stage="authentication";
+  if(!await authenticate(key,input.id,config))return reply({error:"Invalid name, password or shared access address"},403);
   const path="data/member_updates/"+input.id+".json";
+  stage="github-read";
   const current=await github(path+"?ref=main",env);
   let version=null,fields={};
-  if(current.ok){const data=await current.json();version=data.sha;fields=JSON.parse(decode64(data.content));}
-  else if(current.status!==404)return reply({error:"Unable to read profile"},502);
+  if(current.ok){stage="profile-decode";const data=await current.json();version=data.sha;fields=JSON.parse(decode64(data.content));}
+  else if(current.status===401||current.status===403)return reply({error:"GitHub access denied; check GITHUB_TOKEN (E201)"},502);
+  else if(current.status!==404)return reply({error:"GitHub profile read failed (E202)"},502);
+  stage="profile-validation";
   if(input.action==="read")return reply({version,fields});
   if(input.action!=="save")return reply({error:"Invalid action"},400);
   if(input.version!==version)return reply({error:"Profile changed. Sign in again and try again."},409);
@@ -54,8 +62,9 @@ export default {async fetch(request,env){
   if(clean.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean.email))return reply({error:"Invalid email"},400);
   const payload={message:"Update member profile: "+input.id,branch:"main",content:encode64(JSON.stringify(clean,null,2)+"\n")};
   if(version)payload.sha=version;
+  stage="github-write";
   const saved=await github(path,env,"PUT",payload);
   if(!saved.ok)return reply({error:saved.status===409||saved.status===422?"Profile changed. Sign in again.":"Unable to save profile"},saved.status===409||saved.status===422?409:502);
   const result=await saved.json();return reply({version:result.content.sha});
- }catch{return reply({error:"Unable to process profile request"},500);}
+ }catch{const codes={"configuration":"E100","request":"E110","authentication":"E120","github-read":"E210","profile-decode":"E220","profile-validation":"E230","github-write":"E240"};return reply({error:"Profile request failed ("+(codes[stage]||"E999")+")"},500);}
 }};
