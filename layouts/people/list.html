@@ -56,14 +56,14 @@
           {{ range . }}
             {{ $photo := default "images/design/p-user.jpg" .avatar }}
             <article class="wwl-team-gallery__member">
-              <a class="wwl-team-gallery__portrait" style="display:block" href="{{ printf "/members/%s/" (path.BaseName $photo) | relURL }}" aria-label="{{ .name }} — profile">
+              <div class="wwl-team-gallery__portrait">
                 <img src="{{ $photo | relURL }}"
                      alt="{{ .name }}"
                      loading="lazy"
                      decoding="async"
                      width="320"
                      height="400">
-              </a>
+              </div>
               <h3 class="wwl-team-gallery__name">{{ .name }}</h3>
               {{ if or (eq $group "researchers") (eq $group "research_assistants") }}
                 <p class="wwl-team-gallery__role">{{ .position }}</p>
