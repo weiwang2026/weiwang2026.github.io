@@ -48,7 +48,7 @@ research_areas:
     title: "药物发现"
     subtitle: "Drug Discovery"
     image: "images/research/discovery.webp"
-    image_alt: "两个蛋白质表面之间的分子胶与计算网格示意图"
+    image_alt: "透明胶囊内的药物分子模型"
     overview: "我们结合分子设计、化学生物学和人工智能，探索靶向治疗的新策略。"
     focuses:
       - title: "靶向蛋白降解"

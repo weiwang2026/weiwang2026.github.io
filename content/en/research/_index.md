@@ -49,7 +49,7 @@ research_areas:
   - id: "drug-discovery"
     title: "Drug Discovery"
     image: "images/research/discovery.webp"
-    image_alt: "A molecular glue concept with two protein surfaces and a computational mesh"
+    image_alt: "A transparent medicine capsule enclosing a molecular model"
     overview: "We combine molecular design, chemical biology and AI to develop new approaches to targeted therapeutics."
     focuses:
       - title: "Targeted Protein Degradation"

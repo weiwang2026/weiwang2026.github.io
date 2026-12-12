@@ -2,23 +2,23 @@
 #wwl-home {color:#1d1d1f;position:relative;isolation:isolate}
 #wwl-home * {box-sizing:border-box}
 body.wwl-has-home{padding-top:0!important}
-#wwl-home .wwl-track {height:162vh}
+#wwl-home .wwl-track {height:162svh}
 #wwl-home .wwl-stage {position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:white;text-align:center}
 #wwl-home .wwl-scene {position:absolute;inset:0;background:linear-gradient(180deg,#fff 40%,#f8fbff 87%,#eaf4ff)}
-#wwl-home .wwl-logo-slot {position:absolute;top:29%;left:50%;width:min(67vw,55vh,540px);aspect-ratio:1800/606;transform:translate(-50%,-50%);pointer-events:none}
+#wwl-home .wwl-logo-slot {position:absolute;top:27.5%;left:50%;width:min(84vw,78svh,790px);aspect-ratio:1800/606;transform:translate(-50%,-50%);pointer-events:none}
 #wwl-home .wwl-hero-content {position:absolute;top:43%;left:50%;width:96%;transform:translateX(-50%);z-index:2}
-#wwl-home .wwl-hero-heading {margin:0;font:600 clamp(54px,min(8vw,10.4vh),96px)/1.06 var(--wwl-font);letter-spacing:-.06em;color:#1d1d1f}
-#wwl-home .wwl-affiliation {font-size:clamp(15px,min(2.7vw,2.7vh),23px);margin:1.8vh 0 0;line-height:1.35;letter-spacing:-.018em;color:#64646a}
-#wwl-home .wwl-hero-fields {margin:3vh auto 0;font-size:clamp(14px,min(2.2vw,2.2vh),18px);font-weight:500;line-height:1.4;color:#424245}
+#wwl-home .wwl-hero-heading {margin:0;font:600 clamp(54px,min(12vw,13.2svh),132px)/1.06 var(--wwl-font);letter-spacing:-.06em;color:#1d1d1f}
+#wwl-home .wwl-affiliation {font-size:clamp(17px,min(3.4vw,3.65svh),34px);margin:1.5svh 0 0;line-height:1.35;letter-spacing:-.018em;color:#64646a}
+#wwl-home .wwl-hero-fields {margin:2.35svh auto 0;font-size:clamp(16px,min(3.2vw,3svh),28px);font-weight:500;line-height:1.4;color:#424245}
 #wwl-home .wwl-hero-fields b {padding:0 .8em;color:#668ed6}
-#wwl-wave-field {position:absolute;inset:auto 0 0;height:30%;pointer-events:none}
+#wwl-wave-field {position:absolute;inset:auto 0 0;height:24%;pointer-events:none}
 #wwl-wave-field canvas {display:block;width:100%;height:100%}
 #wwl-scroll-note {position:absolute;bottom:5%;left:50%;transform:translateX(-50%);width:44px;height:44px;display:grid;place-items:center;color:#173b69}
 #wwl-scroll-note:after {content:"";width:13px;height:13px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
-#wwl-home .wwl-after {position:relative;margin-top:-38vh;padding:clamp(88px,14vh,180px) 6vw;min-height:78vh;background:white;scroll-margin-top:60px}
+#wwl-home .wwl-after {position:relative;margin-top:-38svh;padding:clamp(88px,14vh,180px) 6vw;min-height:78vh;background:white;scroll-margin-top:60px}
 #wwl-home .wwl-inner {max-width:1100px;margin:auto}
 #wwl-home .wwl-after h2 {margin:0;color:#1d1d1f;letter-spacing:-.054em;font-size:clamp(42px,5.6vw,74px);font-weight:600;line-height:1.07;text-wrap:balance}
-#wwl-home .wwl-introline {font-size:clamp(18px,2vw,24px);color:#66666d;line-height:1.45;margin:24px 0 0;max-width:30em;text-wrap:balance}
+#wwl-home .wwl-introline {font-size:min(2.64vw,25px);color:#66666d;line-height:1.45;margin:24px 0 0;max-width:none;white-space:nowrap;letter-spacing:-.018em}
 #wwl-home .wwl-fields {display:grid;grid-template-columns:repeat(3,1fr);gap:5vw;margin-top:clamp(48px,9vh,110px)}
 #wwl-home .wwl-tile {padding:24px 0;border-top:1px solid #dadce1;color:inherit;text-decoration:none;transition:color .24s,border-color .24s}
 #wwl-home .wwl-tile strong {display:block;font-size:clamp(23px,2.25vw,31px);line-height:1.22;letter-spacing:-.035em;font-weight:600}
@@ -37,17 +37,25 @@ body.wwl-has-home #navbar-main {position:fixed!important;inset:0 0 auto;z-index:
 body.wwl-has-home:not(.wwl-docked) #navbar-main .navbar-brand {visibility:hidden}
 @media(max-width:760px){
  #wwl-home .wwl-fields{grid-template-columns:1fr;gap:0}
- #wwl-home .wwl-logo-slot{top:32%;width:min(80vw,55vh)}
- #wwl-home .wwl-hero-fields b{padding:0 .45em}
- #wwl-home .wwl-affiliation{font-size:clamp(14px,4vw,19px)}
+ #wwl-home .wwl-logo-slot{top:30%;width:min(94vw,72svh)}
+ #wwl-home .wwl-hero-heading{font-size:min(16vw,12svh)}
+ #wwl-home .wwl-hero-fields{font-size:min(4.56vw,3.2svh,23px)}
+ #wwl-home .wwl-hero-fields b{padding:0 .25em}
+ #wwl-home .wwl-introline{letter-spacing:-.03em}
+ #wwl-home .wwl-after{padding-inline:4vw}
+ #wwl-home .wwl-affiliation{font-size:min(4.72vw,3.8svh,24px)}
  #wwl-home .wwl-tile span{margin-top:6px}
 }
 @media(max-height:520px){
- #wwl-home .wwl-logo-slot{top:30%;width:44vh}
- #wwl-home .wwl-hero-heading{font-size:10vh}
- #wwl-home .wwl-hero-fields{margin-top:1.4vh}
- #wwl-home .wwl-affiliation{font-size:14px}
+ #wwl-home .wwl-logo-slot{top:31%;width:min(60svh,90vw)}
+ #wwl-home .wwl-hero-heading{font-size:11svh}
+ #wwl-home .wwl-hero-fields{margin-top:1.4svh;font-size:min(4.4vw,4.2svh)}
+ #wwl-home .wwl-affiliation{font-size:min(4.65vw,4.6svh)}
  #wwl-scroll-note{bottom:1%}
+}
+@media(max-height:385px){
+ #wwl-home .wwl-logo-slot{top:32%;width:49svh}
+ #wwl-home .wwl-hero-heading{font-size:10svh}
 }
 @keyframes wwl-in {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){
@@ -167,6 +175,19 @@ body.wwl-has-home:not(.wwl-docked) #navbar-main .navbar-brand {visibility:hidden
 (function () {
 'use strict';
 const root=document.getElementById('wwl-home');if(!root)return;
+const line=root.querySelector('.wwl-introline');
+function fitLine(){
+  const probe=document.createRange();
+  probe.selectNodeContents(line);
+  const width=line.clientWidth;
+  if(!width)return;
+  line.style.fontSize='25px';
+  const natural=probe.getBoundingClientRect().width;
+  if(natural>width) line.style.fontSize=(24.8*width/natural).toFixed(2)+'px';
+}
+fitLine();
+if(document.fonts)document.fonts.ready.then(fitLine);
+new ResizeObserver(fitLine).observe(line.parentElement);
 const doc=document.body, logo=document.getElementById('wwl-floating-logo');
 const img=document.getElementById('wwl-logo-img'), trace=document.getElementById('wwl-intro-canvas');
 let tw=document.getElementById('wwl-twist-canvas');
@@ -202,7 +223,7 @@ doc.classList.add('wwl-has-home');
 if(brandImg)brandImg.classList.add('wwl-brand-landing');
 function geometry(){
   let r=slot.getBoundingClientRect();
-  base={x:r.x,y:r.y,w:r.width,h:r.height};
+  base={x:r.x,y:r.y-track.firstElementChild.getBoundingClientRect().top,w:r.width,h:r.height};
   let br=brandImg?.getBoundingClientRect();
   if(!br||br.width<5||br.height<5)br=brand?.getBoundingClientRect();
   if(br&&br.width>5){
@@ -388,7 +409,7 @@ function setProgress(p,now){
  // The docking translation/scale above stays exactly as before.
 }
 function updateScroll(){latest=window.scrollY||document.documentElement.scrollTop||0;
- const travel=Math.max(1,track.offsetHeight-innerHeight);
+ const travel=Math.max(1,track.offsetHeight-track.firstElementChild.offsetHeight);
  scrollTarget=clamp(latest/travel);
  if(latest>8)doneIntro=true;
  wake();

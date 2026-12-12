@@ -1,34 +1,34 @@
 {{- define "main" -}}
-{{ $zh := eq .Lang "zh" }}
 <main class="wwl-research" aria-labelledby="wwl-research-heading">
   <header>
     <h1 id="wwl-research-heading">{{ .Title }}</h1>
     <p>{{ .Params.research_intro }}</p>
   </header>
   {{ range $i, $item := .Params.research_areas }}
-  <section id="{{ $item.id }}" aria-labelledby="heading-{{ $item.id }}">
-    <div class="wwl-topic">
-      <div class="wwl-topic-title">
-        <span aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
-        <h2 id="heading-{{ $item.id }}">{{ $item.title }}</h2>
-        {{ with $item.subtitle }}<small>{{ . }}</small>{{ end }}
-      </div>
-      <img src="{{ $item.image | relURL }}" alt="{{ $item.image_alt }}" width="1200" height="900" decoding="async" loading="{{ if eq $i 0 }}eager{{ else }}lazy{{ end }}">
-      <p>{{ $item.overview }}</p>
-      <ul>{{ range $item.focuses }}<li>{{ .title }}</li>{{ end }}</ul>
+  <section class="wwl-area" id="{{ $item.id }}" aria-labelledby="heading-{{ $item.id }}">
+    <div class="wwl-area-title">
+      <span aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+      <h2 id="heading-{{ $item.id }}">{{ $item.title }}</h2>
+      {{ with $item.subtitle }}<small>{{ . }}</small>{{ end }}
     </div>
-    <details>
-      <summary>
-        <span>{{ if $zh }}了解更多{{ else }}Learn more{{ end }}</span>
-        <span>{{ if $zh }}收起{{ else }}Show less{{ end }}</span>
-        <span class="sr-only"> — {{ $item.title }}</span>
-      </summary>
-      <div class="wwl-focus">
-        {{ range $item.focuses }}
-        <div><h3>{{ .title }}</h3><p>{{ .desc }}</p></div>
-        {{ end }}
-      </div>
-    </details>
+    <figure>
+      <img src="{{ $item.image | relURL }}" alt="{{ $item.image_alt }}" width="1200" height="900" decoding="async" loading="{{ if eq $i 0 }}eager{{ else }}lazy{{ end }}">
+    </figure>
+    <div class="wwl-area-copy">
+      <p>{{ $item.overview }}</p>
+      {{ range $item.focuses }}
+      <details>
+        <summary>
+          <span>{{ .title }}</span>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 10H17"/>
+            <path class="wwl-vertical" d="M10 3V17"/>
+          </svg>
+        </summary>
+        <p>{{ .desc }}</p>
+      </details>
+      {{ end }}
+    </div>
   </section>
   {{ end }}
 </main>
