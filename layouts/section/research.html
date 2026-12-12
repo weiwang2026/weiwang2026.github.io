@@ -1,41 +1,35 @@
 {{- define "main" -}}
+{{ $zh := eq .Lang "zh" }}
 <main class="wwl-research" aria-labelledby="wwl-research-heading">
-  <h1 class="sr-only" id="wwl-research-heading">{{ .Title }}</h1>
-  <header class="wwl-research__header">
-    {{ with .Params.research_intro }}<p class="wwl-research__intro">{{ . }}</p>{{ end }}
+  <header>
+    <h1 id="wwl-research-heading">{{ .Title }}</h1>
+    <p>{{ .Params.research_intro }}</p>
   </header>
-  <div class="wwl-research__list">
-    {{ range $index, $item := .Params.research_areas }}
-    <section class="wwl-research__feature" id="{{ $item.id }}" aria-labelledby="wwl-research-section-{{ $index }}">
-      <div class="wwl-research__feature-main">
-        <div class="wwl-research__feature-copy">
-          <h2 id="wwl-research-section-{{ $index }}">{{ $item.title }}</h2>
-          {{ with $item.subtitle }}<span class="wwl-research__subtitle">{{ . }}</span>{{ end }}
-          {{ with $item.overview }}<p class="wwl-research__overview">{{ . }}</p>{{ end }}
-        </div>
-        {{/* Keep the current SVG visible until the uploaded PNG exists in static/. */}}
-        {{ $figureImage := $item.image }}
-        {{ with $item.image_fallback }}
-          {{ if not (fileExists (printf "static/%s" $figureImage)) }}
-            {{ $figureImage = . }}
-          {{ end }}
-        {{ end }}
-        {{ with $figureImage }}
-        <figure class="wwl-research__figure">
-          <img src="{{ . | relURL }}" alt="{{ $item.image_alt }}" width="1672" height="941" loading="lazy" decoding="async">
-        </figure>
-        {{ end }}
+  {{ range $i, $item := .Params.research_areas }}
+  <section id="{{ $item.id }}" aria-labelledby="heading-{{ $item.id }}">
+    <div class="wwl-topic">
+      <div class="wwl-topic-title">
+        <span aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+        <h2 id="heading-{{ $item.id }}">{{ $item.title }}</h2>
+        {{ with $item.subtitle }}<small>{{ . }}</small>{{ end }}
       </div>
-      <div class="wwl-research__focus-grid">
+      <img src="{{ $item.image | relURL }}" alt="{{ $item.image_alt }}" width="1200" height="900" decoding="async" loading="{{ if eq $i 0 }}eager{{ else }}lazy{{ end }}">
+      <p>{{ $item.overview }}</p>
+      <ul>{{ range $item.focuses }}<li>{{ .title }}</li>{{ end }}</ul>
+    </div>
+    <details>
+      <summary>
+        <span>{{ if $zh }}了解更多{{ else }}Learn more{{ end }}</span>
+        <span>{{ if $zh }}收起{{ else }}Show less{{ end }}</span>
+        <span class="sr-only"> — {{ $item.title }}</span>
+      </summary>
+      <div class="wwl-focus">
         {{ range $item.focuses }}
-        <div class="wwl-research__focus">
-          <h3>{{ .title }}</h3>
-          <p>{{ .desc }}</p>
-        </div>
+        <div><h3>{{ .title }}</h3><p>{{ .desc }}</p></div>
         {{ end }}
       </div>
-    </section>
-    {{ end }}
-  </div>
+    </details>
+  </section>
+  {{ end }}
 </main>
 {{- end -}}

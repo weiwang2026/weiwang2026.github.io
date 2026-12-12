@@ -1,21 +1,12 @@
 ---
 title: "Research"
-research_intro: >-
-  We develop innovative chemical tools at the intersection of synthetic chemistry,
-  chemical biology, and drug discovery. By integrating molecular design, selective
-  chemical transformations, and biological investigation, we seek new ways to
-  understand and modulate biological systems and advance targeted therapeutics.
+research_intro: "We bring chemistry, biology and artificial intelligence together to understand life and develop new medicines."
 research_areas:
   - id: "synthetic-chemistry"
     title: "Synthetic Chemistry"
-    image: "images/research/synthetic-chemistry-20261108-v2.webp"
-    image_fallback: "images/research/synthetic-chemistry-20261108.webp"
-    image_alt: "Scientific illustration of asymmetric catalysis, photocatalysis, and medicinal chemistry"
-    overview: >-
-      We develop efficient and selective synthetic methodologies for constructing
-      structurally complex and biologically relevant molecules. Integrating catalysis,
-      photochemistry, and molecular design, our work expands the chemical tools
-      available for biological research and drug discovery.
+    image: "images/research/synthetic.webp"
+    image_alt: "A ball-and-stick model of a chiral molecule"
+    overview: "We develop selective reactions and catalytic strategies to build complex, biologically relevant molecules."
     focuses:
       - title: "Asymmetric Catalysis"
         desc: >-
@@ -35,14 +26,9 @@ research_areas:
 
   - id: "chemical-biology"
     title: "Chemical Biology"
-    image: "images/research/chemical-biology-20261108.webp"
-    image_fallback: "images/research/chemical-biology-20261108.webp"
-    image_alt: "Scientific illustration of bioorthogonal labeling, proximity chemistry, and biomolecular engineering"
-    overview: >-
-      We develop chemical tools to visualize, investigate, and regulate biomolecules
-      in complex biological systems. Our research combines selective bioorthogonal
-      reactivity, proximity-enabled methods, and biomolecular functionalization
-      to investigate protein function and cellular processes.
+    image: "images/research/biology.webp"
+    image_alt: "A small molecule in the binding pocket of a folded protein"
+    overview: "We create chemical tools to visualize, investigate and control biological processes in living systems."
     focuses:
       - title: "Bioorthogonal Chemistry"
         desc: >-
@@ -62,14 +48,9 @@ research_areas:
 
   - id: "drug-discovery"
     title: "Drug Discovery"
-    image: "images/research/drug-discovery-20261108-v2.webp"
-    image_fallback: "images/research/drug-discovery-20261108.webp"
-    image_alt: "Scientific illustration of targeted protein degradation, precision therapeutics, and AI-assisted drug discovery"
-    overview: >-
-      We integrate medicinal chemistry, chemical biology, and computational
-      approaches to develop new therapeutic strategies. Our research focuses
-      on targeted protein modulation, selective drug activation, and
-      AI-assisted molecular design for precision medicine.
+    image: "images/research/discovery.webp"
+    image_alt: "A molecular glue concept with two protein surfaces and a computational mesh"
+    overview: "We combine molecular design, chemical biology and AI to develop new approaches to targeted therapeutics."
     focuses:
       - title: "Targeted Protein Degradation"
         desc: >-

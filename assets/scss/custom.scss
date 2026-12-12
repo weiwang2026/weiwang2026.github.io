@@ -16,7 +16,7 @@ $max_width: 1440px;
 body {
   //background-color: #def2f1;
   //background-color: $option-bg1;
-  font-family: Georgia,"Times new roman",Times,serif;
+  font-family: var(--wwl-font);
   // color: #333333;
 }
 
@@ -792,163 +792,40 @@ body {
 }
 
 
-/* =====================================
-   Wang Lab Navigation Bar
-   ===================================== */
-
-/* 导航栏深海军蓝背景 */
-#navbar-main {
-  background-color: #0B1530 !important;
-}
-
-/* Logo 与 Wang Lab 水平排列、垂直居中 */
-#navbar-main .navbar-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  color: #FFFFFF !important;
-  white-space: nowrap;
-}
-
-/* 在 Wang Lab 文字前插入 Logo */
-#navbar-main .navbar-brand::before {
-  content: "";
-  display: block;
-  width: 128px;
-  height: 40px;
-  flex-shrink: 0;
-
-  background-image: url("/images/wang-group-logo.png");
-  background-size: contain;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
-/* 导航栏菜单文字 */
-#navbar-main .main-menu-item ul li .nav-link {
-  color: #FFFFFF !important;
-}
-
-/* 手机端适配 */
-@media (max-width: 600px) {
-  #navbar-main .navbar-brand {
-    gap: 8px;
-  }
-
-  #navbar-main .navbar-brand::before {
-    width: 90px;
-    height: 32px;
-  }
-
-  #navbar-main .navbar-toggler {
-    color: #FFFFFF !important;
-    border-color: rgba(255,255,255,0.35);
-  }
-
-  #navbar-main .navbar-toggler i {
-    color: #FFFFFF !important;
-  }
-}
-
-
-/* Wang Lab 文字向下微调 */
-#navbar-main .navbar-brand {
-  position: relative;
-  top: 3px;
-}
-
-/* 保持 Logo 原有的垂直位置 */
-#navbar-main .navbar-brand::before {
-  position: relative;
-  top: -2px;
-}
-
-
-/* 导航栏右侧项目垂直对齐 */
-@media (min-width: 992px) {
-  #navbar-main .main-menu-item ul li .nav-link {
-    position: relative;
-    top: 4px;
-  }
-}
-
-/* ==========================================
-   Wang Lab - Unified Page Background
-   与 Science without boundaries 背景统一
-   ========================================== */
-
-/* 其他页面统一使用首页的浅蓝白渐变 */
-body:not(.wwl-has-home) {
-  background: linear-gradient(
-    175deg,
-    #fbfcff 0%,
-    #eef3ff 100%
-  ) fixed !important;
-  min-height: 100vh;
-}
-
-/* 移除内容容器的独立背景，
-   让全站渐变完整显示 */
-body:not(.wwl-has-home) #content,
-body:not(.wwl-has-home) main,
-body:not(.wwl-has-home) .page-body,
-body:not(.wwl-has-home) .universal-wrapper,
-body:not(.wwl-has-home) .article-container,
-body:not(.wwl-has-home) .page-header,
-body:not(.wwl-has-home) .home-section {
-  background: transparent !important;
-}
-
-/* =============================================================
-   Wang Lab | Global navigation styles
-   Add this block at the END of assets/scss/custom.scss.
-   Applies to HOME and all inner pages.
-   Does NOT change the home-only scroll/docking JavaScript.
-   ============================================================= */
-
 :root {
-  --wang-navbar-bg: #0B1530;
-  --wang-navbar-text: #E9EEFF;
-  --wang-navbar-accent: #9CCBFF;
+  --wwl-font: -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;
 }
-
-/* Shared header appearance on every page. */
+body,body :where(h1,h2,h3,h4,h5,h6,p,a,li,button,summary) {font-family:var(--wwl-font);font-variant-numeric:lining-nums}
+body,body .page-body,body .page-footer {background:#fff;color:#1d1d1f}
 #navbar-main {
-  background: var(--wang-navbar-bg) !important;
-  box-shadow: 0 3px 20px rgba(8, 20, 48, .12);
+ background:rgba(255,255,255,.89)!important;
+ -webkit-backdrop-filter:saturate(150%) blur(18px);
+ backdrop-filter:saturate(150%) blur(18px);
+ box-shadow:0 1px 0 rgba(0,0,0,.07)!important;
+ height:56px;min-height:56px;padding-top:0;padding-bottom:0
 }
-
-/* Logo and Wang Lab title are vertically aligned. */
-#navbar-main .navbar-brand {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: .55rem;
-  color: #FFFFFF !important;
-  white-space: nowrap;
+#navbar-main .navbar-brand {display:inline-flex!important;align-items:center;gap:10px;white-space:nowrap;padding:0;font-size:18px;letter-spacing:-.035em}
+#navbar-main .navbar-brand,#navbar-main .navbar-brand span,#navbar-main .navbar-toggler,#navbar-main .navbar-toggler i {color:#1d1d1f!important}
+#navbar-main .navbar-brand:before {content:"";width:98px;height:33px;background:url("/wang-home/wwl-logo-full.png") center / contain no-repeat}
+#navbar-main .navbar-brand img {display:none}
+#navbar-main .main-menu-item ul li .nav-link,#navbar-main .navbar-nav .nav-link {
+ font:500 14px/1.4 var(--wwl-font)!important;color:#363639!important;transition:color .2s;white-space:nowrap
 }
-#navbar-main .navbar-brand img {
-  display: block;
-  object-fit: contain;
+#navbar-main .main-menu-item ul li .nav-link:hover,#navbar-main .main-menu-item ul li .nav-link.active,
+#navbar-main .navbar-nav .nav-link:focus-visible,#navbar-main .navbar-nav .nav-link.active {color:#06c!important}
+#navbar-main .navbar-toggler-icon {filter:brightness(0)}
+@media(max-width:991.98px){
+ #navbar-main .navbar-brand:before {width:80px;height:27px}
+ #navbar-main .navbar-nav .nav-link {display:flex;padding:12px 8px}
 }
-#navbar-main .navbar-brand span {
-  color: #FFFFFF !important;
-}
-
-/* Match the exact nav-link typography used by the animated home. */
-#navbar-main .navbar-nav .nav-link {
-  display: inline-flex;
-  align-items: center;
-  font-family: inherit !important;
-  font-size: clamp(14px, .98vw, 15px) !important;
-  font-weight: 550 !important;
-  letter-spacing: -.012em !important;
-  color: var(--wang-navbar-text) !important;
-  white-space: nowrap;
-}
-#navbar-main .navbar-nav .nav-link:hover,
-#navbar-main .navbar-nav .nav-link:focus-visible,
-#navbar-main .navbar-nav .nav-link.active {
-  color: var(--wang-navbar-accent) !important;
+@media(prefers-reduced-motion:no-preference){
+ @supports (animation-timeline:view()) {
+  .wwl-team-gallery__section,.wwl-research .wwl-topic,.wwl-publications__year-group,#wwl-home .wwl-inner {
+    animation:wwl-disclose linear both;
+    animation-timeline:view();
+    animation-range:entry 0% entry 22%;
+  }
+ }
 }
 
 @media (min-width: 992px) {
@@ -963,28 +840,6 @@ body:not(.wwl-has-home) .home-section {
     align-items: center;
   }
 }
-
-/* Mobile: keep the original collapsible navbar usable. */
-@media (max-width: 991.98px) {
-  #navbar-main .navbar-nav {
-    align-items: stretch;
-  }
-  #navbar-main .navbar-nav .nav-link {
-    display: flex;
-    padding: .6rem .35rem;
-  }
-  #navbar-main .navbar-toggler {
-    color: var(--wang-navbar-text) !important;
-    border-color: rgba(233, 238, 255, .35);
-  }
-  #navbar-main .navbar-toggler-icon {
-    filter: brightness(0) invert(1);
-  }
-}
-
-/* Important: Do NOT globally add wwl-has-home, wwl-nav-hidden,
-   or wwl-docked to non-home pages. They control the home intro. */
-
 
 /* ==========================================================
    Wang Lab | Members: Apple-inspired minimal gallery (A)
@@ -1015,7 +870,7 @@ body:not(.wwl-has-home) .home-section {
 .wwl-team-gallery__section-heading h2 {
   flex: none;
   margin: 0;
-  color: #172954;
+  color: #1d1d1f;
   font-size: clamp(1.25rem, 2vw, 1.8rem);
   font-weight: 650;
   letter-spacing: -.025em;
@@ -1042,7 +897,7 @@ body:not(.wwl-has-home) .home-section {
   overflow: hidden;
   border-radius: 13px;
   background: #e8edf7;
-  box-shadow: 0 1px 4px rgba(11, 21, 48, .04);
+  box-shadow: none;
 }
 .wwl-team-gallery__portrait img {
   display: block;
@@ -1052,11 +907,11 @@ body:not(.wwl-has-home) .home-section {
   object-fit: cover;
   object-position: center 25%;
   transition: transform .48s cubic-bezier(.2, .7, .25, 1);
-  will-change: transform;
+  
 }
 .wwl-team-gallery__name {
   margin: 16px 0 0;
-  color: #172954;
+  color: #1d1d1f;
   font-size: clamp(.98rem, 1.25vw, 1.13rem);
   font-weight: 600;
   letter-spacing: -.012em;
@@ -1073,10 +928,10 @@ body:not(.wwl-has-home) .home-section {
 }
 @media (hover: hover) {
   .wwl-team-gallery__member:hover .wwl-team-gallery__portrait img {
-    transform: scale(1.045);
+    transform: scale(1.025);
   }
   .wwl-team-gallery__member:hover .wwl-team-gallery__name {
-    color: #6629f0;
+    color: #06c;
   }
 }
 @media (max-width: 820px) {
@@ -1169,7 +1024,7 @@ body:not(.wwl-has-home) .home-section {
 }
 .wwl-team-gallery .wwl-pi__name {
   margin: 0 0 10px;
-  color: #172954;
+  color: #1d1d1f;
   font-size: clamp(1.8rem, 3.4vw, 2.75rem);
   line-height: 1.14;
   letter-spacing: -.045em;
@@ -1232,22 +1087,6 @@ body:not(.wwl-has-home) .home-section {
 }
 
 
-/* Wang Lab | Seamless homepage footer background */
-/* Match the final stop of the Science without boundaries gradient. */
-body.wwl-has-home,
-body.wwl-has-home #content,
-body.wwl-has-home .page-body,
-body.wwl-has-home .page-footer,
-body.wwl-has-home .nav-footer {
-  background: #eef3ff !important;
-}
-
-/* Keep the footer understated without a white band or dividing rule. */
-body.wwl-has-home .page-footer {
-  border-top: 0;
-}
-
-
 /* ===========================================================
    WWL | Publication timeline & inner-page breathing space
    Minimal editorial style; scoped away from other sections.
@@ -1264,13 +1103,13 @@ body.wwl-has-home .page-footer {
   padding-right: 0;
   padding-left: 0;
   padding-bottom: 64px;
-  color: #172954;
+  color: #1d1d1f;
   /* Inherit the same font family as the rest of the website. */
 }
 .page-publication-list .wwl-publications__intro {
   max-width: 100%;
   margin: 0;
-  color: #354460;
+  color: #424245;
   font-size: clamp(1rem, 1.3vw, 1.13rem);
   font-weight: 400;
   line-height: 1.83;
@@ -1318,10 +1157,8 @@ body.wwl-has-home .page-footer {
 .wwl-publications__year {
   margin: 0;
   padding-top: 3px;
-  color: #16264e;
-  /* Match the sitewide Times New Roman lining figures for years.
-     Keep the existing year size, weight, tracking and line height. */
-  font-family: "WWL Lining Figures", Georgia, "Times New Roman", Times, serif;
+  color: #69696f;
+  font-family:var(--wwl-font);
   font-variant-numeric: lining-nums tabular-nums;
   font-feature-settings: "lnum" 1, "tnum" 1;
   font-size: clamp(1.35rem, 2vw, 1.75rem);
@@ -1342,7 +1179,7 @@ body.wwl-has-home .page-footer {
   border-bottom: 0;
 }
 .wwl-publications__paper-title {
-  color: #142951;
+  color: #1d1d1f;
   margin: 0 0 6px;
   font-size: clamp(1.02rem, 1.4vw, 1.12rem);
   font-weight: 610;
@@ -1350,13 +1187,13 @@ body.wwl-has-home .page-footer {
   letter-spacing: -.018em;
 }
 .wwl-publications__paper-title a {
-  color: #142951;
+  color: #1d1d1f;
   text-decoration: none;
   transition: color .22s ease;
 }
 .wwl-publications__paper-title a:hover,
 .wwl-publications__paper-title a:focus-visible {
-  color: #6629f0;
+  color: #06c;
   text-decoration: none;
 }
 .wwl-publications__paper-authors,
@@ -1368,7 +1205,7 @@ body.wwl-has-home .page-footer {
   font-weight: 400;
 }
 .wwl-publications__paper-authors {
-  color: #586981;
+  color: #616166;
 }
 .wwl-publications__paper-authors strong {
   font-weight: 610;
@@ -1376,7 +1213,7 @@ body.wwl-has-home .page-footer {
 }
 .wwl-publications__paper-meta {
   margin-top: 4px;
-  color: #7a8598;
+  color: #616166;
 }
 .wwl-publications__paper-meta cite {
   font-style: italic;
@@ -1422,41 +1259,6 @@ body.wwl-has-home .page-footer {
 }
 
 
-/* WWL: sitewide lining figures (Georgia text + Times New Roman digits) */
-/* Keep the existing Georgia letters and typography. Replace only U+0030–0039
-   with classic Times New Roman lining digits (or metrically similar local serif
-   fallbacks). These have a consistent numeral baseline across the website. */
-@font-face {
-  font-family: "WWL Lining Figures";
-  src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif"), local("Nimbus Roman");
-  unicode-range: U+0030-0039;
-  font-style: normal;
-  font-weight: 400;
-}
-@font-face {
-  font-family: "WWL Lining Figures";
-  src: local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT"), local("Liberation Serif Bold"), local("Nimbus Roman Bold");
-  unicode-range: U+0030-0039;
-  font-style: normal;
-  font-weight: 700;
-}
-
-/* Apply the digit-aware family to normal site typography. The virtual
-   face has no letters, so the rest still renders in Georgia as before.
-   Do not target icon elements, SVG text, code, or branded graphics. */
-body,
-body :where(
-  div, section, article, header, footer, nav,
-  h1, h2, h3, h4, h5, h6,
-  p, span, a, small, strong, b, em, time,
-  ul, ol, li, dl, dt, dd,
-  blockquote, figcaption, table, th, td, label
-) {
-  font-family: "WWL Lining Figures", Georgia, "Times New Roman", Times, serif;
-  font-variant-numeric: lining-nums;
-}
-
-
 /* Publications: minimal inline author disclosure. */
 .wwl-publications__paper-authors [hidden] {
   display: none !important;
@@ -1482,7 +1284,7 @@ body :where(
   background-color: rgba(88, 105, 129, .08);
 }
 .wwl-publications__author-toggle:focus-visible {
-  outline: 2px solid #586981;
+  outline: 2px solid #616166;
   outline-offset: 2px;
 }
 .wwl-publications__author-toggle--collapse {
@@ -1517,7 +1319,7 @@ body :where(
 }
 .page-contact-us .wwl-contact__intro {
   max-width: 100%;
-  color: #354460;
+  color: #424245;
   font-size: clamp(1rem, 1.3vw, 1.13rem);
   font-weight: 400;
   line-height: 1.83;
@@ -1533,7 +1335,7 @@ body :where(
   margin-bottom: 0;
 }
 .page-contact-us .wwl-contact__intro strong {
-  color: #172954;
+  color: #1d1d1f;
   font-weight: 600;
 }
 @media (min-width: 900px) {
@@ -1593,7 +1395,7 @@ body :where(
 }
 .page-contact-us .wwl-contact-card__title {
   margin: 0 0 clamp(26px, 3vw, 36px);
-  color: #172954;
+  color: #1d1d1f;
   font-size: clamp(1.32rem, 1.75vw, 1.55rem);
   font-weight: 650;
   letter-spacing: -.028em;
@@ -1698,145 +1500,48 @@ body :where(
 }
 
 
-/* ================================================
-   Wang Lab | Research editorial layout, v2
-   ================================================ */
-.wwl-research {
-  box-sizing: border-box;
-  width: calc(100% - 40px);
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: clamp(52px, 6vw, 78px) 0 76px;
-  color: #172954;
+.wwl-research {max-width:1120px;width:88%;margin:auto;padding:clamp(46px,6vw,88px) 0 60px;color:#1d1d1f}
+.wwl-research header {padding:0 0 clamp(42px,5vw,76px)}
+.wwl-research h1,.wwl-research h2,.wwl-research h3 {margin:0;color:inherit;font-weight:600;letter-spacing:-.044em;line-height:1.12}
+.wwl-research h1 {font-size:clamp(46px,5vw,68px)}
+.wwl-research header p {margin:20px 0 0;max-width:34em;font-size:clamp(19px,1.9vw,25px);line-height:1.42;letter-spacing:-.017em;color:#65656b;text-wrap:balance}
+.wwl-research section {position:relative;border-top:1px solid #e5e5ea;padding:clamp(64px,8vw,120px) 0;scroll-margin-top:62px}
+.wwl-research .wwl-topic {width:47%}
+.wwl-research .wwl-topic-title span {display:block;font-size:15px;font-weight:600;color:#06c;letter-spacing:.07em;margin-bottom:16px}
+.wwl-research h2 {font-size:clamp(32px,3.35vw,46px)}
+.wwl-research small {color:#6e6e73;font-size:17px}
+.wwl-research .wwl-topic img {display:block;position:absolute;right:0;top:clamp(64px,8vw,120px);width:45%;height:340px;object-fit:contain;margin:0}
+.wwl-research .wwl-topic p {font-size:clamp(17px,1.48vw,20px);line-height:1.55;margin:24px 0;color:#424245}
+.wwl-research ul {display:flex;flex-wrap:wrap;gap:4px 16px;padding:0;list-style:none;margin:0 0 16px}
+.wwl-research li {font-size:15px;line-height:1.5;color:#62626a;margin:0}
+.wwl-research li:before {content:"";display:inline-block;width:4px;height:4px;background:#729cdb;border-radius:50%;margin:0 8px 3px 0}
+.wwl-research summary {display:flex;align-items:center;width:max-content;cursor:pointer;list-style:none;color:#06c;min-height:44px;font-size:17px;font-weight:500}
+.wwl-research summary::-webkit-details-marker {display:none}
+.wwl-research summary:after {content:"+";margin-left:9px;font-size:21px;transition:transform .25s}
+.wwl-research details[open] summary:after {transform:rotate(45deg)}
+.wwl-research summary span:nth-child(2),.wwl-research details[open] summary span:first-child {display:none}
+.wwl-research details[open] summary span:nth-child(2) {display:inline}
+.wwl-research summary:hover {text-decoration:underline;text-underline-offset:4px}
+.wwl-research .wwl-focus {margin-top:58px;display:grid;grid-template-columns:repeat(3,1fr);gap:4vw}
+.wwl-research h3 {font-size:21px;letter-spacing:-.018em;line-height:1.25}
+.wwl-research .wwl-focus p {font-size:16px;line-height:1.62;color:#55555a;margin:12px 0 0}
+@media(min-width:801px){
+ .wwl-research section:nth-of-type(even) .wwl-topic,.wwl-research section:nth-of-type(even) summary {margin-left:53%}
+ .wwl-research section:nth-of-type(even) img {left:0}
 }
-.wwl-research *, .wwl-research *::before, .wwl-research *::after { box-sizing: border-box; }
-.wwl-research__header { margin: 0 0 46px; }
-.wwl-research__intro {
-  max-width: 100%;
-  margin: 0;
-  color: #354460;
-  font-size: clamp(1rem, 1.3vw, 1.13rem);
-  font-weight: 400;
-  line-height: 1.83;
-  letter-spacing: -.012em;
-  text-align: justify;
-  text-justify: inter-word;
+@media(max-width:800px){
+ .wwl-research section {padding:48px 0}
+ .wwl-research .wwl-topic {width:100%}
+ .wwl-research .wwl-topic img {position:static;width:100%;height:auto;max-height:282px;margin:28px auto}
+ .wwl-research .wwl-focus {grid-template-columns:1fr;gap:22px;margin-top:24px}
 }
-.wwl-research__feature {
-  padding: clamp(36px, 4.2vw, 50px) 0 clamp(48px, 5.5vw, 70px);
-  border-top: 1px solid rgba(30, 52, 100, .14);
-  scroll-margin-top: 96px;
+@keyframes wwl-disclose {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ html {scroll-behavior:smooth}
+ .wwl-research details[open] .wwl-focus {animation:wwl-disclose .42s ease both}
 }
-.wwl-research__feature:last-child { padding-bottom: 0; }
-.wwl-research__feature-main {
-  display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
-  gap: clamp(30px, 4vw, 54px);
-  align-items: center;
-  margin-bottom: 29px;
-}
-.wwl-research__feature-copy { min-width: 0; }
-/* Alternating image/text composition: chemistry and drug discovery on the left. */
-.wwl-research__feature:nth-child(odd) .wwl-research__figure { grid-column: 1; grid-row: 1; justify-self: start; }
-.wwl-research__feature:nth-child(odd) .wwl-research__feature-copy { grid-column: 2; grid-row: 1; }
-.wwl-research__feature:nth-child(even) .wwl-research__figure { justify-self: end; }
-.wwl-research__feature h2 {
-  margin: 0 0 21px;
-  color: #172954;
-  font-size: clamp(1.9rem, 2.7vw, 2.45rem);
-  font-weight: 650;
-  letter-spacing: -.038em;
-  line-height: 1.22;
-}
-.wwl-research__subtitle {
-  display: block;
-  margin: -10px 0 19px;
-  color: #8290a8;
-  font-size: .92rem;
-  letter-spacing: .01em;
-}
-.wwl-research__overview {
-  max-width: none;
-  margin: 0;
-  color: #52617b;
-  font-size: clamp(.96rem, 1.18vw, 1.07rem);
-  line-height: 1.81;
-  font-weight: 400;
-  letter-spacing: -.006em;
-  text-align: justify;
-  text-align-last: left;
-  text-justify: inter-word;
-  hyphens: auto;
-  -webkit-hyphens: auto;
-  overflow-wrap: break-word;
-}
-.wwl-research__figure {
-  width: 100%;
-  max-width: 610px;
-  margin: 0;
-  overflow: hidden;
-  border: 1px solid #eef1f8;
-  border-radius: 17px;
-  background: #fff;
-}
-.wwl-research__figure img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-}
-.wwl-research__focus-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(20px, 3vw, 36px);
-}
-.wwl-research__focus {
-  min-width: 0;
-  border-top: 1px solid #e2e7f1;
-  padding-top: 18px;
-}
-.wwl-research__focus h3 {
-  margin: 0 0 10px;
-  color: #253a68;
-  font-size: clamp(1.02rem, 1.24vw, 1.13rem);
-  font-weight: 630;
-  letter-spacing: -.014em;
-  line-height: 1.42;
-}
-.wwl-research__focus p {
-  margin: 0;
-  color: #66748b;
-  font-size: clamp(.91rem, 1.06vw, .99rem);
-  font-weight: 400;
-  line-height: 1.77;
-  text-align: justify;
-  text-align-last: left;
-  text-justify: inter-word;
-  hyphens: auto;
-  -webkit-hyphens: auto;
-  overflow-wrap: break-word;
-}
-@media (max-width: 780px) {
-  .wwl-research { width: calc(100% - 36px); padding: 38px 0 52px; }
-  .wwl-research__header { margin-bottom: 30px; }
-  .wwl-research__intro { text-align: left; line-height: 1.72; }
-  .wwl-research__feature { padding: 29px 0 53px; scroll-margin-top: 82px; }
-  .wwl-research__feature-main { grid-template-columns: minmax(0,1fr); gap: 22px; margin-bottom: 22px; }
-  .wwl-research__feature:nth-child(odd) .wwl-research__figure,
-  .wwl-research__feature:nth-child(odd) .wwl-research__feature-copy { grid-column: auto; grid-row: auto; }
-  .wwl-research__overview, .wwl-research__focus p { text-align: left; hyphens: none; -webkit-hyphens: none; }
-  .wwl-research__feature h2 { margin-bottom: 13px; }
-  .wwl-research__subtitle { margin: -6px 0 15px; }
-  .wwl-research__figure { max-width: 660px; border-radius: 13px; }
-  .wwl-research__focus-grid { grid-template-columns: 1fr; gap: 18px; }
-  .wwl-research__focus { padding-top: 15px; }
-  .wwl-research__focus h3 { margin-bottom: 6px; }
-}
+@media print { .wwl-research details > .wwl-focus {display:grid!important} }
 
-
-/* Wang Lab | Mobile navigation contrast fix (2026-11-12)
-   The collapsed menu has a light surface, so white desktop links were invisible.
-   Keep the dark header and desktop links unchanged. */
 @media (max-width: 991.98px) {
   #navbar-main .navbar-collapse {
     background-color: #FFFFFF !important;
@@ -1847,7 +1552,7 @@ body :where(
 
   #navbar-main .navbar-collapse .navbar-nav .nav-link,
   #navbar-main .navbar-collapse .main-menu-item ul li .nav-link {
-    color: #172954 !important;
+    color: #1d1d1f !important;
     font-size: 15px !important;
     font-weight: 550 !important;
     line-height: 1.5;
@@ -1860,7 +1565,7 @@ body :where(
   #navbar-main .navbar-collapse .navbar-nav .nav-link:focus-visible,
   #navbar-main .navbar-collapse .navbar-nav .nav-link.active,
   #navbar-main .navbar-collapse .navbar-nav .nav-link[aria-current="page"] {
-    color: #4E37B5 !important;
+    color: #06c !important;
     background-color: #F0F1FF;
   }
 
@@ -1868,12 +1573,12 @@ body :where(
     background-color: #FFFFFF !important;
   }
   #navbar-main .navbar-collapse .dropdown-item {
-    color: #172954 !important;
+    color: #1d1d1f !important;
   }
   #navbar-main .navbar-collapse .dropdown-item:hover,
   #navbar-main .navbar-collapse .dropdown-item:focus-visible,
   #navbar-main .navbar-collapse .dropdown-item.active {
     background-color: #F0F1FF;
-    color: #4E37B5 !important;
+    color: #06c !important;
   }
 }

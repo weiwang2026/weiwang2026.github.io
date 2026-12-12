@@ -1,19 +1,13 @@
 ---
 title: "研究"
-research_intro: >-
-  课题组以合成化学、化学生物学和药物发现为核心，开发具有创新性和实用价值的化学工具。
-  通过整合分子设计、选择性化学转化与生物学研究，探索解析和调控生命过程的新方法，
-  并推动精准治疗策略与创新药物研发。
+research_intro: "我们融合化学、生物学和人工智能，探索生命过程，开发新药。"
 research_areas:
   - id: "synthetic-chemistry"
     title: "合成化学"
     subtitle: "Synthetic Chemistry"
-    image: "images/research/synthetic-chemistry-20261108-v2.webp"
-    image_fallback: "images/research/synthetic-chemistry-20261108.webp"
-    image_alt: "不对称催化、光催化和药物化学研究示意图"
-    overview: >-
-      发展高效、高选择性的合成方法，构建结构复杂且具有生物学意义的分子。
-      融合催化化学、光化学和分子设计，为生物学研究与药物发现提供新的化学工具。
+    image: "images/research/synthetic.webp"
+    image_alt: "手性分子的球棍模型"
+    overview: "我们开发选择性反应与催化方法，构建结构复杂且具有生物学意义的分子。"
     focuses:
       - title: "不对称催化"
         desc: >-
@@ -31,13 +25,9 @@ research_areas:
   - id: "chemical-biology"
     title: "化学生物学"
     subtitle: "Chemical Biology"
-    image: "images/research/chemical-biology-20261108.webp"
-    image_fallback: "images/research/chemical-biology-20261108.webp"
-    image_alt: "生物正交标记、邻近化学和生物大分子工程研究示意图"
-    overview: >-
-      开发用于可视化、解析和调控复杂生物系统中生物分子的化学工具。
-      结合生物正交反应、邻近化学及生物分子功能化技术，
-      研究蛋白质功能和细胞生命过程。
+    image: "images/research/biology.webp"
+    image_alt: "蛋白质结合口袋中的小分子"
+    overview: "我们开发化学工具，在活体系统中观察、研究和调控生物过程。"
     focuses:
       - title: "生物正交化学"
         desc: >-
@@ -57,13 +47,9 @@ research_areas:
   - id: "drug-discovery"
     title: "药物发现"
     subtitle: "Drug Discovery"
-    image: "images/research/drug-discovery-20261108-v2.webp"
-    image_fallback: "images/research/drug-discovery-20261108.webp"
-    image_alt: "靶向蛋白降解、精准治疗和人工智能辅助药物发现研究示意图"
-    overview: >-
-      融合药物化学、化学生物学与计算方法，探索新的治疗策略。
-      重点关注靶向蛋白调控、选择性药物激活及人工智能辅助分子设计，
-      推动精准医学相关研究。
+    image: "images/research/discovery.webp"
+    image_alt: "两个蛋白质表面之间的分子胶与计算网格示意图"
+    overview: "我们结合分子设计、化学生物学和人工智能，探索靶向治疗的新策略。"
     focuses:
       - title: "靶向蛋白降解"
         desc: >-
