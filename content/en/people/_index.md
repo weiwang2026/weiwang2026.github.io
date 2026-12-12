@@ -226,7 +226,7 @@ members:
     education:
       - degree: Master
         institution: Shanghai Institute of Materia Medica, Chinese Academy of Sciences
-        institution_short: "SIMM, CAS"
+        institution_short: "SIMM, UCAS"
         period: Sep 2022 – Jun 2025
       - degree: Bachelor
         institution: Hainan University
@@ -376,7 +376,7 @@ members:
   - name: Guyu Ding
     team_group: interns
     avatar: "images/members/ding-gu-yu.webp"
-    position: Undergraduate Student
+    position: Undergraduate
     education:
       - degree: Bachelor
         institution: Eastern Institute of Technology, Ningbo
