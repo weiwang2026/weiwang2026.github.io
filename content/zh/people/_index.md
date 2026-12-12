@@ -330,6 +330,25 @@ members:
     team_group: research_assistants
     avatar: "images/members/jia-shi-qi.webp"
     position: 科研助理
+    education:
+      - degree: 硕士
+        institution: 中国科学技术大学
+
+  - name: 周文俊
+    team_group: research_assistants
+    avatar: "images/members/zhou-wen-jun.webp"
+    position: 科研助理
+    education:
+      - degree: 硕士
+        institution: 湖南大学
+
+  - name: 张镓豪
+    team_group: research_assistants
+    avatar: "images/members/zhang-jia-hao.webp"
+    position: 科研助理
+    education:
+      - degree: 硕士
+        institution: 帝国理工学院
 
   - name: 丁谷雨
     team_group: interns

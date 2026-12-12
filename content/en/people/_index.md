@@ -334,16 +334,25 @@ members:
     team_group: research_assistants
     avatar: "images/members/jia-shi-qi.webp"
     position: Research Assistant
+    education:
+      - degree: Master
+        institution: University of Science and Technology of China
 
   - name: Wenjun Zhou
     team_group: research_assistants
     avatar: "images/members/zhou-wen-jun.webp"
     position: Research Assistant
+    education:
+      - degree: Master
+        institution: Hunan University
 
   - name: Jiahao Zhang
     team_group: research_assistants
     avatar: "images/members/zhang-jia-hao.webp"
     position: Research Assistant
+    education:
+      - degree: Master
+        institution: Imperial College London
 
   - name: Guyu Ding
     team_group: interns

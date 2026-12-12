@@ -65,8 +65,27 @@
                      height="400">
               </div>
               <h3 class="wwl-team-gallery__name">{{ .name }}</h3>
-              {{ if or (eq $group "researchers") (eq $group "research_assistants") }}
-                <p class="wwl-team-gallery__role">{{ .position }}</p>
+              {{ with .education }}
+                {{ with index . 0 }}
+                  {{ $degree := .degree }}
+                  {{ if $isChinese }}
+                    {{ if eq $degree "学士" }}
+                      {{ $degree = "本科" }}
+                      {{ if eq $group "interns" }}{{ $degree = "本科生" }}{{ end }}
+                    {{ end }}
+                  {{ else }}
+                    {{ if in (slice "Bachelor" "Bachelor's Degree") $degree }}
+                      {{ $degree = "Bachelor's" }}
+                      {{ if eq $group "interns" }}{{ $degree = "Undergraduate" }}{{ end }}
+                    {{ else if in (slice "Master" "Master's Degree") $degree }}
+                      {{ $degree = "Master's" }}
+                    {{ end }}
+                  {{ end }}
+                  {{ with .institution }}<p class="wwl-team-gallery__education">{{ . }}{{ with $degree }} · {{ . }}{{ end }}</p>{{ end }}
+                {{ end }}
+              {{ end }}
+              {{ with .position }}
+                <p class="wwl-team-gallery__role">{{ . }}</p>
               {{ end }}
             </article>
           {{ end }}
