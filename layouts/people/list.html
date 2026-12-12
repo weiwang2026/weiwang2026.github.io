@@ -81,7 +81,17 @@
                       {{ $degree = "Master's" }}
                     {{ end }}
                   {{ end }}
-                  {{ with .institution }}<p class="wwl-team-gallery__education"><span>{{ . }}{{ with $degree }} · {{ . }}{{ end }}</span></p>{{ end }}
+                  {{ $school := .institution }}
+                  {{ $shortSchool := default $school .institution_short }}
+                  {{ with $school }}
+                    {{ $fullLabel := . }}
+                    {{ $shortLabel := $shortSchool }}
+                    {{ with $degree }}
+                      {{ $fullLabel = printf "%s · %s" $fullLabel . }}
+                      {{ $shortLabel = printf "%s · %s" $shortLabel . }}
+                    {{ end }}
+                    <p class="wwl-team-gallery__education" title="{{ $fullLabel }}"><span data-full="{{ $fullLabel }}" data-short="{{ $shortLabel }}">{{ $fullLabel }}</span></p>
+                  {{ end }}
                 {{ end }}
               {{ end }}
               {{ with .position }}
@@ -99,21 +109,27 @@
   const rows = Array.from(document.querySelectorAll('.wwl-team-gallery__education'));
   if (!rows.length) return;
 
-  // Measure each complete label at the normal size and shrink only overflowing labels.
+  // Keep a consistent font size; prefer full school names when they fit comfortably.
   function fitEducation() {
     const measurements = rows.map(function (row) {
       const label = row.querySelector('span');
-      label.style.fontSize = '';
+      row.classList.remove('wwl-team-gallery__education--wrap');
+      label.textContent = label.dataset.full;
       return { row: row, label: label };
     });
     measurements.forEach(function (item) {
-      item.available = item.row.clientWidth;
+      item.available = Math.max(0, item.row.clientWidth - 10);
       item.natural = item.label.getBoundingClientRect().width;
-      item.baseSize = parseFloat(window.getComputedStyle(item.row).fontSize);
     });
     measurements.forEach(function (item) {
       if (item.available > 0 && item.natural > item.available) {
-        item.label.style.fontSize = (Math.floor(item.baseSize * item.available / item.natural * 0.99 * 100) / 100) + 'px';
+        item.label.textContent = item.label.dataset.short;
+      }
+    });
+    // On exceptionally narrow screens, wrap instead of shrinking to illegible text.
+    measurements.forEach(function (item) {
+      if (item.available > 0 && item.label.getBoundingClientRect().width > item.available) {
+        item.row.classList.add('wwl-team-gallery__education--wrap');
       }
     });
   }

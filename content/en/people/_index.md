@@ -52,6 +52,7 @@ members:
     education:
       - degree: PhD
         institution: University of Arizona
+        institution_short: "UArizona"
         period: Aug 2020 – Dec 2024
       - degree: Master
         institution: Georgetown University
@@ -83,6 +84,7 @@ members:
     education:
       - degree: PhD
         institution: Tokyo Medical and Dental University
+        institution_short: "TMDU"
         period: Oct 2020 – Sep 2023
       - degree: Master
         institution: Dalian Medical University
@@ -108,6 +110,7 @@ members:
     education:
       - degree: PhD
         institution: Peking Union Medical College
+        institution_short: "PUMC"
         period: Sep 2020 – Jun 2025
       - degree: Bachelor
         institution: Shenyang Pharmaceutical University
@@ -130,6 +133,7 @@ members:
     education:
       - degree: PhD
         institution: Nankai University
+        institution_short: "Nankai Univ."
         period: Sep 2021-Jun 2025
       - degree: Master
         institution: Lanzhou University
@@ -155,6 +159,7 @@ members:
     education:
       - degree: PhD
         institution: China Pharmaceutical University
+        institution_short: "CPU"
         period: Sep 2021 – Jun 2025
       - degree: Master
         institution: Nanjing University of Chinese Medicine
@@ -175,6 +180,7 @@ members:
     education:
       - degree: Master
         institution: Sun Yat-sen University
+        institution_short: "SYSU"
         period: Sep 2018 – Jun 2021
       - degree: Bachelor
         institution: Wenzhou Medical University
@@ -190,6 +196,7 @@ members:
     education:
       - degree: Bachelor
         institution: Nanchang University
+        institution_short: "NCU"
         period: Sep 2020 – Jun 2024
     email: huang_ying@mail.ustc.edu.cn
   - name: Qixuan Jiang
@@ -202,6 +209,7 @@ members:
     education:
       - degree: Master
         institution: Hangzhou Institute for Advanced Study, UCAS
+        institution_short: "HIAS, UCAS"
         period: Sep 2023 – Jun 2026
       - degree: Bachelor
         institution: Shihezi University
@@ -218,6 +226,7 @@ members:
     education:
       - degree: Master
         institution: Shanghai Institute of Materia Medica, Chinese Academy of Sciences
+        institution_short: "SIMM, CAS"
         period: Sep 2022 – Jun 2025
       - degree: Bachelor
         institution: Hainan University
@@ -233,6 +242,7 @@ members:
     education:
       - degree: Bachelor
         institution: Anhui University
+        institution_short: "AHU"
         period: Sep 2020 – Jun 2024
     email: mlj1101@mail.ustc.edu.cn
   - name: Junxin Ren
@@ -245,6 +255,7 @@ members:
     education:
       - degree: Master
         institution: Sun Yat-sen University
+        institution_short: "SYSU"
         period: Sep 2023 – Jun 2026
       - degree: Bachelor
         institution: Shenyang Pharmaceutical University
@@ -260,6 +271,7 @@ members:
     education:
       - degree: Master
         institution: Northwest University
+        institution_short: "NWU"
         period: Sep 2022 - Dec 2025
       - degree: Bachelor
         institution: Yangtze University
@@ -276,6 +288,7 @@ members:
     education:
       - degree: Master
         institution: University of Chinese Academy of Sciences
+        institution_short: "UCAS"
         period: Sep 2022 – Jun 2025
       - degree: Bachelor
         institution: East China University of Science and Technology
@@ -285,26 +298,28 @@ members:
   - name: Haoyun Wu
     team_group: interns
     avatar: "images/members/wu-hao-yun.jpg"
-    position: Undergraduate Student
+    position: Intern
     join_date: July 2026
     research: Organic Chemistry
     work_experience: null
     education:
       - degree: Bachelor
         institution: University of Science and Technology of China
+        institution_short: "USTC"
         period: Sep 2023 – Jun 2027
     email: wuhaoyun@mail.ustc.edu.cn
 
   - name: Liwei Cui
     team_group: interns
     avatar: "images/members/cui-li-wei.jpg"
-    position: Undergraduate Student
+    position: Intern
     join_date: November 2026
     research: Chemical Biology
     work_experience: null
     education:
       - degree: Bachelor
         institution: Huazhong University of Science and Technology
+        institution_short: "HUST"
         period: Sep 2023 – Jun 2027
     email: cuiliwei@hust.edu.cn
 
@@ -319,6 +334,7 @@ members:
     education:
       - degree: Master's Degree
         institution: Universiti Kebangsaan Malaysia
+        institution_short: "UKM"
         period: Oct 2024 – Present
       - degree: Bachelor's Degree
         institution: Wuhan University
@@ -337,6 +353,7 @@ members:
     education:
       - degree: Master
         institution: University of Science and Technology of China
+        institution_short: "USTC"
 
   - name: Wenjun Zhou
     team_group: research_assistants
@@ -345,6 +362,7 @@ members:
     education:
       - degree: Master
         institution: Hunan University
+        institution_short: "HNU"
 
   - name: Jiahao Zhang
     team_group: research_assistants
@@ -353,6 +371,7 @@ members:
     education:
       - degree: Master
         institution: Imperial College London
+        institution_short: "Imperial"
 
   - name: Guyu Ding
     team_group: interns
@@ -361,5 +380,6 @@ members:
     education:
       - degree: Bachelor
         institution: Eastern Institute of Technology, Ningbo
+        institution_short: "EIT"
 
 ---

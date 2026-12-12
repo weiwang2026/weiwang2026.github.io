@@ -1078,6 +1078,12 @@ body:not(.wwl-has-home) .home-section {
   font-size: inherit;
   white-space: nowrap;
 }
+.wwl-team-gallery__education--wrap,
+.wwl-team-gallery__education--wrap span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
 .wwl-team-gallery__role {
   margin: 5px 0 0;
   color: #70809b;
@@ -1128,6 +1134,7 @@ body:not(.wwl-has-home) .home-section {
     font-size: .96rem;
     margin-top: 11px;
   }
+  .wwl-team-gallery__education,
   .wwl-team-gallery__role {
     font-size: .78rem;
   }

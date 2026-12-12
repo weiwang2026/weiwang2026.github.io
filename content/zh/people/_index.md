@@ -52,6 +52,7 @@ members:
     education:
       - degree: 博士
         institution: 亚利桑那大学
+        institution_short: "亚利桑那大学"
         period: 2020年8月 — 2024年12月
       - degree: 硕士
         institution: 乔治敦大学
@@ -83,6 +84,7 @@ members:
     education:
       - degree: 博士
         institution: 东京医科齿科大学
+        institution_short: "东京医齿大"
         period: 2020年10月 — 2023年9月
       - degree: 硕士
         institution: 大连医科大学
@@ -107,6 +109,7 @@ members:
     education:
       - degree: 博士
         institution: 北京协和医学院
+        institution_short: "北京协和"
         period: 2020年9月 — 2025年6月
       - degree: 学士
         institution: 沈阳药科大学
@@ -129,6 +132,7 @@ members:
     education:
       - degree: 博士
         institution: 南开大学
+        institution_short: "南开大学"
         period: 2021年9月 — 2025年6月
       - degree: 硕士
         institution: 兰州大学
@@ -154,6 +158,7 @@ members:
     education:
       - degree: 博士
         institution: 中国药科大学
+        institution_short: "中国药科大"
         period: 2021年9月 — 2025年6月
       - degree: 硕士
         institution: 南京中医药大学
@@ -173,6 +178,7 @@ members:
     education:
       - degree: 硕士
         institution: 中山大学
+        institution_short: "中山大学"
         period: 2018年9月 — 2021年6月
       - degree: 学士
         institution: 温州医科大学
@@ -188,6 +194,7 @@ members:
     education:
       - degree: 学士
         institution: 南昌大学
+        institution_short: "南昌大学"
         period: 2020年9月 — 2024年6月
     email: huang_ying@mail.ustc.edu.cn
   - name: 姜棋轩
@@ -200,6 +207,7 @@ members:
     education:
       - degree: 硕士
         institution: 国科大杭州高等研究院
+        institution_short: "国科大杭高院"
         period: 2023年9月 — 2026年6月
       - degree: 学士
         institution: 石河子大学
@@ -216,6 +224,7 @@ members:
     education:
       - degree: 硕士
         institution: 中国科学院上海药物研究所
+        institution_short: "中科院上海药物所"
         period: 2022年9月 — 2025年6月
       - degree: 学士
         institution: 海南大学
@@ -231,6 +240,7 @@ members:
     education:
       - degree: 学士
         institution: 安徽大学
+        institution_short: "安徽大学"
         period: 2020年9月 — 2024年6月
     email: mlj1101@mail.ustc.edu.cn
   - name: 任俊欣
@@ -243,6 +253,7 @@ members:
     education:
       - degree: 硕士
         institution: 中山大学
+        institution_short: "中山大学"
         period: 2023年9月 — 2026年6月
       - degree: 学士
         institution: 沈阳药科大学
@@ -258,6 +269,7 @@ members:
     education:
       - degree: 硕士
         institution: 西北大学
+        institution_short: "西北大学"
         period: 2022年9月 — 2025年12月
       - degree: 学士
         institution: 长江大学
@@ -274,6 +286,7 @@ members:
     education:
       - degree: 硕士
         institution: 中国科学院大学
+        institution_short: "国科大"
         period: 2022年9月 — 2025年6月
       - degree: 学士
         institution: 华东理工大学
@@ -283,13 +296,14 @@ members:
   - name: 吴浩云
     team_group: interns
     avatar: "images/members/wu-hao-yun.jpg"
-    position: 本科生
+    position: 实习生
     join_date: 2026年7月
     research: 有机化学
     work_experience: null
     education:
       - degree: 学士
         institution: 中国科学技术大学
+        institution_short: "中科大"
         period: 2023年9月 — 2027年6月
     email: wuhaoyun@mail.ustc.edu.cn
 
@@ -297,13 +311,14 @@ members:
   - name: 崔立伟
     team_group: interns
     avatar: "images/members/cui-li-wei.jpg"
-    position: 本科生
+    position: 实习生
     join_date: 2026年11月
     research: 化学生物学
     work_experience: null
     education:
       - degree: 学士
         institution: 华中科技大学
+        institution_short: "华中科大"
         period: 2023年9月 — 2027年6月
     email: cuiliwei@hust.edu.cn
 
@@ -318,6 +333,7 @@ members:
     education:
       - degree: 硕士
         institution: 马来西亚国立大学
+        institution_short: "马来西亚国大"
         period: 2024年10月 — 至今
       - degree: 学士
         institution: 武汉大学
@@ -333,6 +349,7 @@ members:
     education:
       - degree: 硕士
         institution: 中国科学技术大学
+        institution_short: "中科大"
 
   - name: 周文俊
     team_group: research_assistants
@@ -341,6 +358,7 @@ members:
     education:
       - degree: 硕士
         institution: 湖南大学
+        institution_short: "湖南大学"
 
   - name: 张镓豪
     team_group: research_assistants
@@ -349,6 +367,7 @@ members:
     education:
       - degree: 硕士
         institution: 帝国理工学院
+        institution_short: "帝国理工"
 
   - name: 丁谷雨
     team_group: interns
@@ -357,5 +376,6 @@ members:
     education:
       - degree: 学士
         institution: 宁波东方理工大学
+        institution_short: "东方理工"
 
 ---
