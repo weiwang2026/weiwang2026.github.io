@@ -1070,7 +1070,13 @@ body:not(.wwl-has-home) .home-section {
   font-size: .9rem;
   font-weight: 400;
   line-height: 1.45;
-  overflow-wrap: anywhere;
+  min-width: 0;
+  white-space: nowrap;
+}
+.wwl-team-gallery__education span {
+  display: inline-block;
+  font-size: inherit;
+  white-space: nowrap;
 }
 .wwl-team-gallery__role {
   margin: 5px 0 0;

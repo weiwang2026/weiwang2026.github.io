@@ -81,7 +81,7 @@
                       {{ $degree = "Master's" }}
                     {{ end }}
                   {{ end }}
-                  {{ with .institution }}<p class="wwl-team-gallery__education">{{ . }}{{ with $degree }} · {{ . }}{{ end }}</p>{{ end }}
+                  {{ with .institution }}<p class="wwl-team-gallery__education"><span>{{ . }}{{ with $degree }} · {{ . }}{{ end }}</span></p>{{ end }}
                 {{ end }}
               {{ end }}
               {{ with .position }}
@@ -94,4 +94,47 @@
     {{ end }}
   {{ end }}
 </div>
+<script>
+(function () {
+  const rows = Array.from(document.querySelectorAll('.wwl-team-gallery__education'));
+  if (!rows.length) return;
+
+  // Measure each complete label at the normal size and shrink only overflowing labels.
+  function fitEducation() {
+    const measurements = rows.map(function (row) {
+      const label = row.querySelector('span');
+      label.style.fontSize = '';
+      return { row: row, label: label };
+    });
+    measurements.forEach(function (item) {
+      item.available = item.row.clientWidth;
+      item.natural = item.label.getBoundingClientRect().width;
+      item.baseSize = parseFloat(window.getComputedStyle(item.row).fontSize);
+    });
+    measurements.forEach(function (item) {
+      if (item.available > 0 && item.natural > item.available) {
+        item.label.style.fontSize = (Math.floor(item.baseSize * item.available / item.natural * 0.99 * 100) / 100) + 'px';
+      }
+    });
+  }
+
+  fitEducation();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(fitEducation);
+  }
+  if ('ResizeObserver' in window) {
+    let lastWidth = 0;
+    const gallery = document.querySelector('.wwl-team-gallery');
+    const observer = new ResizeObserver(function () {
+      const width = gallery.clientWidth;
+      if (width !== lastWidth) {
+        lastWidth = width;
+        fitEducation();
+      }
+    });
+    observer.observe(gallery);
+  }
+  window.addEventListener('resize', fitEducation, { passive: true });
+})();
+</script>
 {{- end -}}

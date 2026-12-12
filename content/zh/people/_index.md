@@ -354,5 +354,8 @@ members:
     team_group: interns
     avatar: "images/members/ding-gu-yu.webp"
     position: 本科生
+    education:
+      - degree: 学士
+        institution: 宁波东方理工大学
 
 ---

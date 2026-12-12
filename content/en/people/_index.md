@@ -358,5 +358,8 @@ members:
     team_group: interns
     avatar: "images/members/ding-gu-yu.webp"
     position: Undergraduate Student
+    education:
+      - degree: Bachelor
+        institution: Eastern Institute of Technology, Ningbo
 
 ---
